@@ -29,8 +29,8 @@ public class LimelightDriver {
         this.limelight.start();
     }
 
-    public ArrayList<Detection> fetchLatestDetections(Location robotLocation) {
-        ArrayList<Detection> detections = new ArrayList<>();
+    public List<Detection> fetchLatestDetections(Location robotLocation) {
+        List<Detection> detections = new ArrayList<>();
         LLResult result = limelight.getLatestResult();
 
         if (result != null && result.isValid()) {
@@ -45,8 +45,8 @@ public class LimelightDriver {
         return detections;
     }
 
-    public ArrayList<Detection> fetchLatestDetections() {
-        return fetchLatestDetections(null);
+    public List<Detection> fetchLatestDetections() {
+        return fetchLatestDetections(new Location(0, 0, 0));
     }
 
     public long stalenessMs() {

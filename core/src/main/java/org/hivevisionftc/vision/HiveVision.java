@@ -5,6 +5,7 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import org.hivevisionftc.vision.VisionDrivers.LimelightDriver;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class HiveVision {
     Limelight3A limelight;
@@ -17,7 +18,7 @@ public class HiveVision {
         limelightDriver = new LimelightDriver(limelight, visionConfig);
     }
 
-    public ArrayList<Detection> fetchLimelightDetections(Location robotLocation) {
+    public List<Detection> fetchLimelightDetections(Location robotLocation) {
         return limelightDriver.fetchLatestDetections(robotLocation);
     }
 }
