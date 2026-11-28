@@ -11,26 +11,16 @@ public class Detection {
     private int classId;
     private String className;
 
-    public Detection(Location robotLocation, VisionConfig visionConfig, double tx, double ty, double confidence, double area) {
+    public Detection(Location robotLocation, VisionConfig visionConfig, double tx, double ty, double confidence, double area, int classId, String className) {
         this.tx = tx;
         this.ty = ty;
         this.confidence = confidence;
         this.area = area;
         location = findDetectionPose(robotLocation, visionConfig, tx, ty);
+        this.classId = classId;
+        this.className = className;
         // todo - class id and class name, does visionPortal probably spits out something different... enums? idk later someone(me) problem
     }
-
-    public Detection(Location robotLocation, VisionConfig visionConfig, LLResultTypes.DetectorResult detectorResult) {
-        tx = detectorResult.getTargetXDegrees();
-        ty = detectorResult.getTargetYDegrees();
-        confidence = detectorResult.getConfidence();
-        area = detectorResult.getTargetArea();
-        location = findDetectionPose(robotLocation, visionConfig, detectorResult);
-        classId = detectorResult.getClassId();
-        className = detectorResult.getClassName();
-    }
-
-
 
     public Location getPose() {
         return location;

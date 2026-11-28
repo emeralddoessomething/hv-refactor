@@ -38,7 +38,14 @@ public class LimelightDriver {
             List<LLResultTypes.DetectorResult> limelightDetectorResult = result.getDetectorResults();
 
             for (LLResultTypes.DetectorResult selectedDetection : limelightDetectorResult) {
-                detections.add(new Detection(robotLocation, visionConfig, selectedDetection));
+                double tx = selectedDetection.getTargetXDegrees();
+                double ty = selectedDetection.getTargetYDegrees();
+                double confidence = selectedDetection.getConfidence();
+                double area = selectedDetection.getTargetArea();
+                int classId = selectedDetection.getClassId();
+                String className = selectedDetection.getClassName();
+
+                detections.add(new Detection(robotLocation, visionConfig, tx, ty, confidence, area, classId, className));
             }
         }
 
