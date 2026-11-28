@@ -64,6 +64,22 @@ public class VisionConfig {
      */
     private int limelightPollingRateHz = 100;
 
+    /**
+     * The horizontal FOV of the webcam in degrees
+     * <p>
+     * HEY! This applies to webcams only!
+     * </p>
+     */
+    private double webcamHorizontalFovDeg = 0;
+
+    /**
+     * The vertical FOV of the webcam in degrees
+     * <p>
+     * HEY! This applies to webcams only!
+     * </p>
+     */
+    private double webcamVerticalFovDeg = 0;
+
     // getter setters
     public double getCameraPitchDeg() {
         return cameraPitchDeg;
@@ -168,5 +184,21 @@ public class VisionConfig {
     public VisionConfig limelightPollingRateHz(int limelightPollingRateHz) {
         this.limelightPollingRateHz = limelightPollingRateHz;
         return this;
+    }
+
+    public double getWebcamVerticalFovDeg() {
+        return webcamVerticalFovDeg;
+    }
+
+    public void setWebcamVerticalFovDeg(double webcamVerticalFovDeg) {
+        this.webcamVerticalFovDeg = webcamVerticalFovDeg;
+    }
+
+    public double getWebcamHorizontalFovDeg() {
+        return webcamHorizontalFovDeg;
+    }
+
+    public void setWebcamHorizontalFovDeg(double webcamHorizontalFovDeg) {
+        this.webcamHorizontalFovDeg = webcamHorizontalFovDeg;
     }
 }
