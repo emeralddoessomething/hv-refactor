@@ -5,7 +5,7 @@ import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 
 import org.hivevisionftc.vision.Detection;
-import org.hivevisionftc.vision.Pose;
+import org.hivevisionftc.vision.Location;
 import org.hivevisionftc.vision.VisionConfig;
 
 import java.util.ArrayList;
@@ -29,7 +29,7 @@ public class LimelightDriver {
         this.limelight.start();
     }
 
-    public ArrayList<Detection> fetchLatestDetections(Pose robotPose) {
+    public ArrayList<Detection> fetchLatestDetections(Location robotLocation) {
         ArrayList<Detection> detections = new ArrayList<>();
         LLResult result = limelight.getLatestResult();
 
@@ -38,7 +38,7 @@ public class LimelightDriver {
             List<LLResultTypes.DetectorResult> limelightDetectorResult = result.getDetectorResults();
 
             for (LLResultTypes.DetectorResult selectedDetection : limelightDetectorResult) {
-                detections.add(new Detection(robotPose, visionConfig, selectedDetection));
+                detections.add(new Detection(robotLocation, visionConfig, selectedDetection));
             }
         }
 

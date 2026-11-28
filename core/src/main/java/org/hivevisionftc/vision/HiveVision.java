@@ -17,7 +17,7 @@ public class HiveVision {
         limelightDriver = new LimelightDriver(limelight, visionConfig);
     }
 
-    public ArrayList<Detection> fetchLimelightDetections(Pose robotPose) {
-        return limelightDriver.fetchLatestDetections(robotPose);
+    public ArrayList<Detection> fetchLimelightDetections(Location robotLocation) {
+        return limelightDriver.fetchLatestDetections(robotLocation);
     }
 }

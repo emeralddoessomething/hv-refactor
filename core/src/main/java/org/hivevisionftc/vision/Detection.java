@@ -3,7 +3,7 @@ package org.hivevisionftc.vision;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 
 public class Detection {
-    private Pose pose;
+    private Location location;
     private double tx;
     private double ty;
     private double confidence;
@@ -11,33 +11,33 @@ public class Detection {
     private int classId;
     private String className;
 
-    public Detection(Pose robotPose, VisionConfig visionConfig, double tx, double ty, double confidence, double area) {
+    public Detection(Location robotLocation, VisionConfig visionConfig, double tx, double ty, double confidence, double area) {
         this.tx = tx;
         this.ty = ty;
         this.confidence = confidence;
         this.area = area;
-        pose = findDetectionPose(robotPose, visionConfig, tx, ty);
+        location = findDetectionPose(robotLocation, visionConfig, tx, ty);
         // todo - class id and class name, does visionPortal probably spits out something different... enums? idk later someone(me) problem
     }
 
-    public Detection(Pose robotPose, VisionConfig visionConfig, LLResultTypes.DetectorResult detectorResult) {
+    public Detection(Location robotLocation, VisionConfig visionConfig, LLResultTypes.DetectorResult detectorResult) {
         tx = detectorResult.getTargetXDegrees();
         ty = detectorResult.getTargetYDegrees();
         confidence = detectorResult.getConfidence();
         area = detectorResult.getTargetArea();
-        pose = findDetectionPose(robotPose, visionConfig, detectorResult);
+        location = findDetectionPose(robotLocation, visionConfig, detectorResult);
         classId = detectorResult.getClassId();
         className = detectorResult.getClassName();
     }
 
 
 
-    public Pose getPose() {
-        return pose;
+    public Location getPose() {
+        return location;
     }
 
-    public void setPose(Pose pose) {
-        this.pose = pose;
+    public void setPose(Location location) {
+        this.location = location;
     }
 
     public double getTx() {

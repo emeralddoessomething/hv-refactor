@@ -45,12 +45,12 @@ A fluent builder and query container for fetching, filtering, sorting, and trans
 #### Fetching & Projection
 ```java
 public DetectionList fetch(double robotX, double robotY);
-public DetectionList fetch(FieldPose robotPose);
+public DetectionList fetch(FieldPose robotLocation);
 ```
-Queries the `DetectionSource` for the latest detections, filters them by allowed classes, minimum confidence threshold (`minConfidence`), and data staleness (`maxStalenessMs`), then projects camera-relative angles (`tx`, `ty`) into field coordinates (`x`, `y` in inches) based on camera mount geometry and the given robot pose.
+Queries the `DetectionSource` for the latest detections, filters them by allowed classes, minimum confidence threshold (`minConfidence`), and data staleness (`maxStalenessMs`), then projects camera-relative angles (`tx`, `ty`) into field coordinates (`x`, `y` in inches) based on camera mount geometry and the given robot location.
 
 #### Sorting Methods
-- **`sortByDistance()`**: Sorts detections by straight-line distance from the robot pose (closest first).
+- **`sortByDistance()`**: Sorts detections by straight-line distance from the robot location (closest first).
 - **`sortByColor()`**: Sorts detections by class ID ordinal ascending (`POLLEN`, `NECTAR_RED`, `NECTAR_BLUE`, `UNKNOWN`).
 - **`sortBySize()`**: Sorts detections by target area descending (largest first).
 - **`sortByConfidence()`**: Sorts detections by confidence score descending.
@@ -59,12 +59,12 @@ Queries the `DetectionSource` for the latest detections, filters them by allowed
 - **`clampYDetections(double minY, double maxY)`**: Removes detections whose field Y-coordinate falls outside `[minY, maxY]`.
 
 #### Terminal & Query Methods
-- **`Detection getClosest()`**: Returns the closest detection relative to robot pose, or `null` if empty.
+- **`Detection getClosest()`**: Returns the closest detection relative to robot location, or `null` if empty.
 - **`Detection getBiggest()`**: Returns the detection with the largest bounding area, or `null` if empty.
 - **`List<Detection> getDetections()`**: Returns a copy of the list of projected field detections.
 - **`int count()`**: Returns the number of valid detections in the list.
 - **`boolean didDetect()`**: Returns `true` if one or more valid detections exist.
-- **`FieldPose getRobotPose()`**: Returns the robot pose used during the last `fetch(...)` call.
+- **`FieldPose getRobotPose()`**: Returns the robot location used during the last `fetch(...)` call.
 
 #### Extension Point
 ```java
@@ -75,7 +75,7 @@ Passes this `DetectionList` instance into the provided function and returns its 
 Example:
 ```java
 PathResult path = vision.detections()
-        .fetch(robotPose)
+        .fetch(robotLocation)
         .sortByDistance()
         .with(WeaverRoute.fromFetchPose());
 ```
@@ -117,7 +117,7 @@ Represents a single detected target. Before `fetch(...)`, `x` and `y` represent 
 
 ### `FieldPose`
 
-An immutable 2D pose representing location and heading on the field.
+An immutable 2D location representing location and heading on the field.
 
 ```java
 public FieldPose(double x, double y, double heading);
@@ -163,14 +163,14 @@ public interface DetectionSource {
 Implements `Function<HiveVision.DetectionList, PathResult>`. It uses [Marrow Weaver](https://marrow.skeletonarmyftc.com/) to build cubic bezier routes passing through field-frame detections.
 
 #### Factory Methods
-- **`WeaverRoute.from(FieldPose start)`**: Specifies an explicit starting pose for the path route.
-- **`WeaverRoute.fromFetchPose()`**: Uses the robot pose passed during the previous `DetectionList.fetch(...)` call.
+- **`WeaverRoute.from(FieldPose start)`**: Specifies an explicit starting location for the path route.
+- **`WeaverRoute.fromFetchPose()`**: Uses the robot location passed during the previous `DetectionList.fetch(...)` call.
 
 #### Configuration Methods
 - **`avoid(Zone... zones)` / `addObstacle(Zone zone)` / `avoid(Collection<? extends Zone> zones)`**: Adds obstacle zones (such as `CircleZone`) that the generated path must route around.
 - **`maxTargets(int n)`**: Sets the maximum number of targets to include in a single path route (`0` or negative means no limit).
 - **`ordered()`**: Configures Weaver to visit targets in the order they appear in the `DetectionList` (bypassing cost-ordering).
-- **`end(FieldPose end)`**: Sets an explicit destination pose for the end of the route.
+- **`end(FieldPose end)`**: Sets an explicit destination location for the end of the route.
 
 #### Execution
 ```java
@@ -182,7 +182,7 @@ PathResult path = WeaverRoute.from(startPose)
 Or via the fluent `DetectionList.with(...)` chain:
 ```java
 PathResult path = vision.detections()
-        .fetch(robotPose)
+        .fetch(robotLocation)
         .sortByDistance()
         .with(WeaverRoute.fromFetchPose().maxTargets(3));
 ```

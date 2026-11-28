@@ -11,7 +11,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.function.Function;
 import org.hivevisionftc.vision.Detection;
-import org.hivevisionftc.vision.Pose;
+import org.hivevisionftc.vision.Location;
 import org.hivevisionftc.vision.HiveVision;
 
 /**
@@ -32,19 +32,19 @@ import org.hivevisionftc.vision.HiveVision;
  * <p>The list must already hold field-frame positions (that is what {@code fetch(...)} produces).
  */
 public final class WeaverRoute implements Function<HiveVision.DetectionList, PathResult> {
-    private Pose start;
-    private Pose end;
+    private Location start;
+    private Location end;
     private final List<Zone> obstacles;
     private int maxTargets;
     private boolean ordered = false;
 
-    private WeaverRoute(Pose start) {
+    private WeaverRoute(Location start) {
         this.start = start;
         obstacles = new ArrayList<>();
     }
 
     /** Starts the route at {@code start} (field inches, heading radians). */
-    public static WeaverRoute from(Pose start) {
+    public static WeaverRoute from(Location start) {
         if (start == null) throw new IllegalArgumentException("start must not be null");
         return new WeaverRoute(start);
     }
@@ -97,7 +97,7 @@ public final class WeaverRoute implements Function<HiveVision.DetectionList, Pat
      * @param end the destination pose
      * @return this
      */
-    public WeaverRoute end(Pose end) {
+    public WeaverRoute end(Location end) {
         this.end = end;
         return this;
     }
@@ -129,7 +129,7 @@ public final class WeaverRoute implements Function<HiveVision.DetectionList, Pat
      * @return the planned route, or {@code null} when there are no detections
      * @throws IllegalStateException if {@code from} is {@code null}
      */
-    public PathResult plan(List<Detection> fieldDetections, Pose from) {
+    public PathResult plan(List<Detection> fieldDetections, Location from) {
         if (fieldDetections.isEmpty()) return null;
         if (from == null) {
             throw new IllegalStateException(

@@ -63,12 +63,12 @@ vision.setAllowedClasses(BiobuzzClasses.NECTAR_RED, BiobuzzClasses.NECTAR_BLUE);
 ### 2. Fetch and Query Detections
 
 ```java
-// Fetch detections and project them to field coordinates given robot's current pose
-FieldPose robotPose = new FieldPose(follower.getPose().getX(), follower.getPose().getY(), follower.getPose().getHeading());
+// Fetch detections and project them to field coordinates given robot's current location
+FieldPose robotLocation = new FieldPose(follower.getPose().getX(), follower.getPose().getY(), follower.getPose().getHeading());
 
 // Query the closest detected element
 Detection target = vision.detections()
-        .fetch(robotPose)
+        .fetch(robotLocation)
         .sortByDistance()
         .getClosest();
 
@@ -84,7 +84,7 @@ if (target != null) {
 ```java
 // Convert detected elements directly into an obstacle-avoiding Weaver path result
 PathResult path = vision.detections()
-        .fetch(robotPose)
+        .fetch(robotLocation)
         .sortByDistance()
         .with(WeaverRoute.fromFetchPose()
                 .avoid(new CircleZone(new Point(72, 72), 18.0)) // Add obstacle zones

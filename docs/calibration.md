@@ -110,7 +110,7 @@ When `tx > 0`, the target is to the **right** of camera center.
             Robot
 ```
 
-`DetectionList.fetch(...)` converts camera-relative angles (`tx`, `ty`) into 3D range and projects them into this 2D Field Reference Frame using the robot's pose `(x, y, heading)`.
+`DetectionList.fetch(...)` converts camera-relative angles (`tx`, `ty`) into 3D range and projects them into this 2D Field Reference Frame using the robot's location `(x, y, heading)`.
 
 ---
 

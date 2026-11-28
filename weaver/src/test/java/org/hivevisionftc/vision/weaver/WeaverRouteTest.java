@@ -22,7 +22,7 @@ import java.util.Collections;
 import java.util.List;
 import org.hivevisionftc.vision.Detection;
 import org.hivevisionftc.vision.DetectionSource;
-import org.hivevisionftc.vision.Pose;
+import org.hivevisionftc.vision.Location;
 import org.hivevisionftc.vision.HiveVision;
 import org.hivevisionftc.vision.VisionConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -38,7 +38,7 @@ import org.junit.jupiter.api.Test;
  * {@code DetectionList.with(...)} chain.
  */
 class WeaverRouteTest {
-    private static final Pose START = new Pose(24, 24, 0.0);
+    private static final Location START = new Location(24, 24, 0.0);
 
     /** An obstacle sitting 3" off the straight line from START to (35, 24). */
     private static final Point OBSTACLE_CENTRE = new Point(30, 27);
@@ -111,7 +111,7 @@ class WeaverRouteTest {
 
     @Test
     void aFieldFrameDetectionKeepsBothCoordinates() {
-        // Regression: Detection(Detection, Pose) used to copy X into Y.
+        // Regression: Detection(Detection, Location) used to copy X into Y.
         Detection d = ballAt(3, 7);
         assertEquals(3.0, d.getX(), 1e-9);
         assertEquals(7.0, d.getY(), 1e-9);
@@ -212,7 +212,7 @@ class WeaverRouteTest {
     @Test
     void theChainPlansFromTheFetchPoseWhenNoStartIsGiven() {
         HiveVision vision = visionSeeing(new Detection(1, 0, 10, 0.9, 1));
-        Pose robot = new Pose(72, 72, 0.0);
+        Location robot = new Location(72, 72, 0.0);
 
         PathResult plan = vision.detections().fetch(robot).with(WeaverRoute.fromFetchPose());
 
@@ -228,8 +228,8 @@ class WeaverRouteTest {
         HiveVision vision = visionSeeing(new Detection(1, 0, 10, 0.9, 1));
 
         PathResult plan = vision.detections()
-                .fetch(new Pose(72, 72, 0.0))
-                .with(WeaverRoute.from(new Pose(50, 72, 0.0)));
+                .fetch(new Location(72, 72, 0.0))
+                .with(WeaverRoute.from(new Location(50, 72, 0.0)));
 
         assertNotNull(plan);
         Point first = plan.getPath().getSegments().get(0).sample(5).get(0);
@@ -252,7 +252,7 @@ class WeaverRouteTest {
 
     /** A detection already in field coordinates, the way {@code fetch(...)} leaves them. */
     private static Detection ballAt(double x, double y) {
-        return new Detection(new Detection(1, 0, 0, 0.9, 1), new Pose(x, y));
+        return new Detection(new Detection(1, 0, 0, 0.9, 1), new Location(x, y));
     }
 
     /** Field-frame detections from a flat x,y,x,y... list. */
